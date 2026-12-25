@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Aadinath Furnishings" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <title>Aadinath furnishings Solution</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #0d5e58;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --wa: #16a34a;
+      --info: #1d4ed8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 0; background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    header {
+      background: linear-gradient(135deg, #0f766e, #1e3a8a);
+      color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 10;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    header p { margin: 2px 0 0; font-size: 12px; opacity: 0.9; }
+    .container { max-width: 540px; margin: 0 auto; padding: 12px; }
+    .card {
+      background: var(--card); border-radius: 14px; padding: 14px;
+      margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+    .summary-card {
+      background: linear-gradient(135deg, #0f766e, #115e59); color: #fff;
+    }
+    .final-summary-card {
+      background: #f0fdfa;
+      border: 1.5px solid #0f766e;
+      color: var(--text);
+    }
+    .final-summary-card h4 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 15px;
+    }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .summary-label { font-size: 12px; opacity: 0.85; }
+    .summary-val { font-size: 22px; font-weight: 700; margin-top: 2px; }
+    .breakdown {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.2);
+      font-size: 13px; display: grid; gap: 4px;
+    }
+    .final-breakdown {
+      display: grid; gap: 6px; font-size: 14px;
+    }
+    .final-breakdown .breakdown-row {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .final-total-row {
+      margin-top: 6px; padding-top: 8px; border-top: 1.5px dashed #0f766e;
+      font-size: 17px; font-weight: 700; color: var(--primary-dark);
+    }
+    .discount-row {
+      color: var(--danger);
+      font-weight: 600;
+    }
+    .breakdown-row { display: flex; justify-content: space-between; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 9px 10px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 14px; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .field { margin-bottom: 10px; }
+    .toggle-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; font-weight: 600; font-size: 14px;
+    }
+    .toggle-row input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); }
+    .btn {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-save { background: var(--info); color: #fff; margin-bottom: 8px; }
+    .btn-wa { background: var(--wa); color: #fff; margin-top: 0; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-sm { padding: 7px 10px; font-size: 13px; width: auto; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .edit-banner {
+      background: #eff6ff; border: 1px solid #93c5fd; color: #1e40af;
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+    }
+    .catalog-item, .quote-item {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 12px 0; border-bottom: 1px solid var(--border); gap: 8px;
+    }
+    .catalog-item:last-child, .quote-item:last-child { border-bottom: none; }
+    .catalog-title { font-weight: 700; font-size: 15px; }
+    .catalog-meta { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .quote-price { font-weight: 700; font-size: 16px; color: var(--primary-dark); }
+    .badge {
+      display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 6px;
+      border-radius: 99px; margin-left: 6px; vertical-align: middle;
+    }
+    .badge-curtain { background: #ccfbf1; color: #0f766e; }
+    .badge-sofa { background: #dbeafe; color: #1d4ed8; }
+    /* Sofa Table Styles */
+    .sofa-table {
+      width: 100%; border-collapse: collapse; font-size: 13px;
+    }
+    .sofa-table th {
+      text-align: left; font-size: 11px; color: var(--muted); font-weight: 700;
+      padding: 6px 4px; border-bottom: 1.5px solid var(--border);
+    }
+    .sofa-table td {
+      padding: 7px 3px; border-bottom: 1px solid var(--border); vertical-align: middle;
+    }
+    .sofa-table tr:last-child td { border-bottom: none; }
+    .sofa-table input {
+      padding: 7px 6px; font-size: 14px; border-radius: 8px;
+    }
+    .sofa-item-name { font-weight: 600; font-size: 13px; color: var(--text); }
+    .sofa-cat-select {
+      margin-top: 4px; padding: 5px 6px; font-size: 12px; border-radius: 7px;
+      border: 1px solid var(--primary); background: #f0fdfa; color: var(--primary-dark);
+      width: 100%;
+    }
+    .sofa-row-total { font-weight: 700; text-align: right; color: var(--primary-dark); white-space: nowrap; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: flex; z-index: 20;
+    }
+    .nav-btn {
+      flex: 1; padding: 11px 2px; border: none; background: transparent;
+      font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .nav-btn.active { color: var(--primary); border-top: 3px solid var(--primary); }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 99px;
+      font-size: 13px; font-weight: 600; z-index: 50; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Rajshree Handloom</h1>
+    <p>Aadinath furnishings Solution</p>
+  </header>
+
+  <div class="container">
+    <!-- ==================== CURTAIN CALCULATOR TAB ==================== -->
+    <div id="tab-calc">
+      <div id="curtain-edit-banner" class="edit-banner hidden">
+        <span>Editing saved quote</span>
+        <button class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:12px;" onclick="cancelCurtainEdit()">Cancel</button>
+      </div>
+
+      <div class="card summary-card">
+        <div class="summary-grid">
+          <div>
+            <div class="summary-label">Total Fabric</div>
+            <div class="summary-val"><span id="res-meters">0.00</span> m</div>
+          </div>
+          <div>
+            <div class="summary-label">Grand Total</div>
+            <div class="summary-val">₹<span id="res-total">0</span></div>
+          </div>
+        </div>
+        <div class="breakdown">
+          <div class="breakdown-row"><span>Fabric Cost</span><span>₹<span id="res-fabric">0</span></span></div>
+          <div class="breakdown-row" id="row-stitch"><span>Stitching / Labour</span><span>₹<span id="res-stitch">0</span></span></div>
+          <div class="breakdown-row hidden" id="row-channel"><span>Channel / Rod</span><span>₹<span id="res-channel">0</span></span></div>
+          <div class="breakdown-row hidden" id="row-discount"><span>Discount</span><span>- ₹<span id="res-discount">0</span></span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <div>
+            <label>Date</label>
+            <input type="date" id="quote-date" />
+          </div>
+          <div>
+            <label>Customer Mobile</label>
+            <input type="tel" id="cust-mobile" placeholder="10-digit number" maxlength="15" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Customer Name</label>
+          <input type="text" id="cust-name" placeholder="e.g. Rajesh Ji" />
+        </div>
+        <div class="field">
+          <label>Select Catalog</label>
+          <select id="calc-catalog"></select>
+        </div>
+        <div class="row">
+          <div>
+            <label>Height (Inches)</label>
+            <input type="number" id="calc-height" value="60" min="1" step="0.5" />
+          </div>
+          <div>
+            <label>Margin (Inches)</label>
+            <input type="number" id="calc-margin" value="10" min="0" step="0.5" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Panels (Parde)</label>
+            <input type="number" id="calc-panels" value="7" min="1" step="1" />
+          </div>
+          <div>
+            <label>Rate (₹ / Meter)</label>
+            <input type="number" id="calc-rate" value="350" min="0" step="1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toggle-row">
+          <span>Stitching / Labour (Silai)</span>
+          <input type="checkbox" id="chk-stitch" checked />
+        </div>
+        <div id="box-stitch">
+          <label>Labour / Stitching Rate (₹ / Panel)</label>
+          <input type="number" id="calc-stitch-rate" value="150" min="0" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toggle-row">
+          <span>Channel / Rod</span>
+          <input type="checkbox" id="chk-channel" />
+        </div>
+        <div id="box-channel" class="hidden">
+          <div class="row">
+            <div>
+              <label>Length (Feet)</label>
+              <input type="number" id="calc-channel-ft" value="6" min="0" step="0.5" />
+            </div>
+            <div>
+              <label>Rate (₹ / Foot)</label>
+              <input type="number" id="calc-channel-rate" value="120" min="0" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <label style="margin-bottom:6px;">Discount (₹)</label>
+        <input type="number" id="calc-discount" value="" placeholder="0" min="0" step="1" />
+      </div>
+
+      <div class="card final-summary-card">
+        <h4>Final Hisab (Summary)</h4>
+        <div class="final-breakdown">
+          <div class="breakdown-row">
+            <span>Total Kapda (Fabric):</span>
+            <strong><span id="bot-meters">0.00</span> meter</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>Kapde ka Amount:</span>
+            <strong>₹<span id="bot-fabric">0</span></strong>
+          </div>
+          <div class="breakdown-row" id="bot-row-stitch">
+            <span>Labour / Silai (<span id="bot-panels">0</span> parde):</span>
+            <strong>₹<span id="bot-stitch">0</span></strong>
+          </div>
+          <div class="breakdown-row hidden" id="bot-row-channel">
+            <span>Channel / Rod:</span>
+            <strong>₹<span id="bot-channel">0</span></strong>
+          </div>
+          <div class="breakdown-row discount-row hidden" id="bot-row-discount">
+            <span>Discount:</span>
+            <span>- ₹<span id="bot-discount">0</span></span>
+          </div>
+          <div class="breakdown-row final-total-row">
+            <span>Total (Final Amount):</span>
+            <span>₹<span id="bot-total">0</span></span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-save" id="btn-save-curtain" onclick="saveQuotation()">Save Quotation (Hisab Save Karein)</button>
+      <button class="btn btn-wa" onclick="shareWhatsApp()">Share Quote on WhatsApp</button>
+    </div>
+
+    <!-- ==================== SOFA ESTIMATE TAB ==================== -->
+    <div id="tab-sofa" class="hidden">
+      <div id="sofa-edit-banner" class="edit-banner hidden">
+        <span>Editing saved sofa estimate</span>
+        <button class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:12px;" onclick="cancelSofaEdit()">Cancel</button>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <div>
+            <label>Date</label>
+            <input type="date" id="sofa-date" />
+          </div>
+          <div>
+            <label>Customer Mobile</label>
+            <input type="tel" id="sofa-mobile" placeholder="10-digit number" maxlength="15" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label>Customer Name</label>
+          <input type="text" id="sofa-name" placeholder="e.g. Suresh Ji" />
+        </div>
+      </div>
+
+      <div class="card" style="padding:10px 8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:0 4px 8px;">
+          <h3 style="margin:0; font-size:15px;">Sofa Estimate Items</h3>
+          <button class="btn btn-outline btn-sm" onclick="clearSofaForm()">Clear</button>
+        </div>
+        <table class="sofa-table">
+          <thead>
+            <tr>
+              <th style="width:40%;">Item / Catalog</th>
+              <th style="width:16%;">Qty</th>
+              <th style="width:22%;">Rate (₹)</th>
+              <th style="width:22%; text-align:right;">Total</th>
+            </tr>
+          </thead>
+          <tbody id="sofa-items-body"></tbody>
+        </table>
+        <div style="margin-top:10px; padding:0 4px;">
+          <button class="btn btn-outline btn-sm" onclick="addCustomSofaItem()">+ Add Extra Item</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <label style="margin-bottom:6px;">Discount (₹)</label>
+        <input type="number" id="sofa-discount" value="" placeholder="0" min="0" step="1" oninput="calculateSofaTotals()" />
+      </div>
+
+      <div class="card final-summary-card">
+        <h4>Sofa Estimate Summary</h4>
+        <div class="final-breakdown">
+          <div class="breakdown-row">
+            <span>Selected Items:</span>
+            <strong><span id="sofa-item-count">0</span> items</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>Subtotal:</span>
+            <strong>₹<span id="sofa-subtotal">0</span></strong>
+          </div>
+          <div class="breakdown-row discount-row hidden" id="sofa-row-discount">
+            <span>Discount:</span>
+            <span>- ₹<span id="sofa-discount-val">0</span></span>
+          </div>
+          <div class="breakdown-row final-total-row">
+            <span>Grand Total:</span>
+            <span>₹<span id="sofa-grand-total">0</span></span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-save" id="btn-save-sofa" onclick="saveSofaEstimate()">Save Sofa Estimate</button>
+      <button class="btn btn-wa" onclick="shareSofaWhatsApp()">Share on WhatsApp</button>
+    </div>
+
+    <!-- ==================== SAVED QUOTATIONS TAB ==================== -->
+    <div id="tab-quotes" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0;">Saved Quotations</h3>
+          <span id="quotes-count" style="font-size:12px; color:var(--muted); font-weight:600;">0 saved</span>
+        </div>
+        <input type="text" id="search-quotes" placeholder="Search by name, mobile, date or item..." oninput="renderQuotes()" />
+      </div>
+      <div class="card" id="quotes-list"></div>
+    </div>
+
+    <!-- ==================== CATALOG TAB ==================== -->
+    <div id="tab-catalog" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="margin:0;">My Catalogs</h3>
+          <button class="btn btn-primary btn-sm" onclick="openForm()">+ Add New</button>
+        </div>
+        <input type="text" id="search-catalog" placeholder="Search catalog..." oninput="renderCatalog()" />
+      </div>
+
+      <div class="card hidden" id="catalog-form">
+        <h4 id="form-title" style="margin:0 0 10px;">Add Catalog</h4>
+        <input type="hidden" id="edit-index" value="-1" />
+        <div class="field">
+          <label>Catalog Name</label>
+          <input type="text" id="f-name" placeholder="e.g. Royal Silk" />
+        </div>
+        <div class="row">
+          <div>
+            <label>Rate (₹ / Meter)</label>
+            <input type="number" id="f-rate" placeholder="350" />
+          </div>
+          <div>
+            <label>Default Margin (In)</label>
+            <input type="number" id="f-margin" placeholder="10" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Default Labour / Stitching (₹ / Panel)</label>
+          <input type="number" id="f-stitch" placeholder="150" />
+        </div>
+        <div class="field">
+          <label>Notes (Optional)</label>
+          <textarea id="f-notes" rows="2" placeholder="e.g. Blackout lining"></textarea>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" style="flex:1;" onclick="saveCatalog()">Save Catalog</button>
+          <button class="btn btn-outline" style="flex:1;" onclick="closeForm()">Cancel</button>
+        </div>
+      </div>
+
+      <div class="card" id="catalog-list"></div>
+
+      <div class="card">
+        <h4 style="margin:0 0 8px;">Backup &amp; Restore</h4>
+        <div class="btn-group">
+          <button class="btn btn-outline btn-sm" onclick="exportJSON()">Backup (JSON)</button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('import-file').click()">Restore (JSON)</button>
+          <button class="btn btn-outline btn-sm" onclick="exportCSV()">Catalog CSV</button>
+          <button class="btn btn-outline btn-sm" onclick="exportQuotesCSV()">Quotes CSV</button>
+          <input type="file" id="import-file" accept=".json" class="hidden" onchange="importJSON(event)" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" id="nav-calc" onclick="switchTab('calc')">Curtain</button>
+    <button class="nav-btn" id="nav-sofa" onclick="switchTab('sofa')">Sofa</button>
+    <button class="nav-btn" id="nav-quotes" onclick="switchTab('quotes')">Saved</button>
+    <button class="nav-btn" id="nav-catalog" onclick="switchTab('catalog')">Catalog</button>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const DEFAULT_CATALOGS = [
+      { name: "Royal Silk", rate: 350, margin: 10, stitch: 150, notes: "Standard eyelet/pleat" },
+      { name: "Cotton Print", rate: 220, margin: 10, stitch: 120, notes: "Light daily use" },
+      { name: "Velvet Heavy", rate: 480, margin: 12, stitch: 180, notes: "Heavy blackout" },
+      { name: "Sheer Net", rate: 180, margin: 10, stitch: 100, notes: "Transparent curtain" }
+    ];
+
+    const DEFAULT_SOFA_ITEMS = [
+      "4 Inch Foam",
+      "2 Inch Foam",
+      "1 Inch Foam",
+      "2 Inch HR Foam",
+      "0.5 Inch Foam",
+      "Solution",
+      "Astar",
+      "Sofa Cloth",
+      "Bed Head Closed",
+      "Pin Packet",
+      "Decron",
+      "Transport"
+    ];
+
+    const CATALOG_LINKED_ITEMS = ["Sofa Cloth", "Bed Head Closed"];
+
+    let catalogs = JSON.parse(localStorage.getItem("rh_catalogs")) || DEFAULT_CATALOGS;
+    let savedQuotes = JSON.parse(localStorage.getItem("rh_quotes")) || [];
+    let defaultChannelRate = Number(localStorage.getItem("rh_channel_rate")) || 120;
+    let sofaRows = DEFAULT_SOFA_ITEMS.map(name => ({ name, qty: "", rate: "", catalogIndex: "" }));
+    let editingCurtainIdx = null;
+    let editingSofaIdx = null;
+
+    function getTodayDate() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2200);
+    }
+
+    function persist() {
+      localStorage.setItem("rh_catalogs", JSON.stringify(catalogs));
+    }
+
+    function persistQuotes() {
+      localStorage.setItem("rh_quotes", JSON.stringify(savedQuotes));
+    }
+
+    function switchTab(tab, skipApplyCatalog = false) {
+      ["calc", "sofa", "quotes", "catalog"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", tab !== t);
+        document.getElementById("nav-" + t).classList.toggle("active", tab === t);
+      });
+      if (tab === "calc") {
+        if (!skipApplyCatalog) populateDropdown();
+      } else if (tab === "sofa") {
+        renderSofaTable();
+      } else if (tab === "quotes") {
+        renderQuotes();
+      } else {
+        renderCatalog();
+      }
+    }
+
+    /* ==================== CURTAIN LOGIC ==================== */
+    function populateDropdown(selectedCatName = null) {
+      const sel = document.getElementById("calc-catalog");
+      const prev = sel.value;
+      sel.innerHTML = catalogs.map((c, i) => `<option value="${i}">${c.name} (₹${c.rate}/m)</option>`).join("");
+      if (selectedCatName !== null) {
+        const foundIdx = catalogs.findIndex(c => c.name === selectedCatName);
+        if (foundIdx >= 0) sel.value = String(foundIdx);
+      } else if (prev && catalogs[prev]) {
+        sel.value = prev;
+      }
+      if (selectedCatName === null && editingCurtainIdx === null) {
+        applySelectedCatalog();
+      }
+    }
+
+    function applySelectedCatalog() {
+      const c = catalogs[document.getElementById("calc-catalog").value];
+      if (!c) return;
+      document.getElementById("calc-margin").value = c.margin;
+      document.getElementById("calc-rate").value = c.rate;
+      document.getElementById("calc-stitch-rate").value = c.stitch || 150;
+      calculate();
+    }
+
+    function getCurrentCalculation() {
+      const date = document.getElementById("quote-date").value || getTodayDate();
+      const customer = document.getElementById("cust-name").value.trim() || "Customer";
+      const mobile = document.getElementById("cust-mobile").value.trim();
+      const c = catalogs[document.getElementById("calc-catalog").value] || { name: "Custom" };
+      const height = parseFloat(document.getElementById("calc-height").value) || 0;
+      const margin = parseFloat(document.getElementById("calc-margin").value) || 0;
+      const panels = parseFloat(document.getElementById("calc-panels").value) || 0;
+      const rate = parseFloat(document.getElementById("calc-rate").value) || 0;
+
+      const totalMeters = ((height + margin) * panels) / 39.37;
+      const fabricCost = totalMeters * rate;
+
+      const useStitch = document.getElementById("chk-stitch").checked;
+      const stitchRate = parseFloat(document.getElementById("calc-stitch-rate").value) || 0;
+      const stitchCost = useStitch ? panels * stitchRate : 0;
+
+      const useChannel = document.getElementById("chk-channel").checked;
+      const chFt = parseFloat(document.getElementById("calc-channel-ft").value) || 0;
+      const chRate = parseFloat(document.getElementById("calc-channel-rate").value) || 0;
+      const channelCost = useChannel ? chFt * chRate : 0;
+
+      const discount = Math.max(0, parseFloat(document.getElementById("calc-discount").value) || 0);
+      const subtotal = fabricCost + stitchCost + channelCost;
+      const grandTotal = Math.max(0, subtotal - discount);
+
+      return {
+        type: "curtain",
+        date, customer, mobile, catalogName: c.name,
+        height, margin, panels, rate,
+        totalMeters: Number(totalMeters.toFixed(2)),
+        fabricCost: Math.round(fabricCost),
+        useStitch, stitchRate, stitchCost: Math.round(stitchCost),
+        useChannel, chFt, chRate, channelCost: Math.round(channelCost),
+        subtotal: Math.round(subtotal),
+        discount: Math.round(discount),
+        grandTotal: Math.round(grandTotal)
+      };
+    }
+
+    function calculate() {
+      const q = getCurrentCalculation();
+      document.getElementById("box-stitch").classList.toggle("hidden", !q.useStitch);
+      document.getElementById("row-stitch").classList.toggle("hidden", !q.useStitch);
+      document.getElementById("bot-row-stitch").classList.toggle("hidden", !q.useStitch);
+
+      document.getElementById("box-channel").classList.toggle("hidden", !q.useChannel);
+      document.getElementById("row-channel").classList.toggle("hidden", !q.useChannel);
+      document.getElementById("bot-row-channel").classList.toggle("hidden", !q.useChannel);
+
+      document.getElementById("row-discount").classList.toggle("hidden", q.discount <= 0);
+      document.getElementById("bot-row-discount").classList.toggle("hidden", q.discount <= 0);
+      localStorage.setItem("rh_channel_rate", q.chRate);
+
+      const metersStr = q.totalMeters.toFixed(2);
+      const fabricStr = q.fabricCost.toLocaleString("en-IN");
+      const stitchStr = q.stitchCost.toLocaleString("en-IN");
+      const channelStr = q.channelCost.toLocaleString("en-IN");
+      const discountStr = q.discount.toLocaleString("en-IN");
+      const totalStr = q.grandTotal.toLocaleString("en-IN");
+
+      document.getElementById("res-meters").textContent = metersStr;
+      document.getElementById("res-fabric").textContent = fabricStr;
+      document.getElementById("res-stitch").textContent = stitchStr;
+      document.getElementById("res-channel").textContent = channelStr;
+      document.getElementById("res-discount").textContent = discountStr;
+      document.getElementById("res-total").textContent = totalStr;
+
+      document.getElementById("bot-meters").textContent = metersStr;
+      document.getElementById("bot-fabric").textContent = fabricStr;
+      document.getElementById("bot-panels").textContent = q.panels;
+      document.getElementById("bot-stitch").textContent = stitchStr;
+      document.getElementById("bot-channel").textContent = channelStr;
+      document.getElementById("bot-discount").textContent = discountStr;
+      document.getElementById("bot-total").textContent = totalStr;
+    }
+
+    function saveQuotation() {
+      const q = getCurrentCalculation();
+      if (!document.getElementById("cust-name").value.trim()) {
+        alert("Please enter Customer Name before saving.");
+        document.getElementById("cust-name").focus();
+        return;
+      }
+      if (editingCurtainIdx !== null && savedQuotes[editingCurtainIdx]) {
+        q.id = savedQuotes[editingCurtainIdx].id || Date.now();
+        savedQuotes[editingCurtainIdx] = q;
+        persistQuotes();
+        cancelCurtainEdit(false);
+        showToast("Quotation Updated!");
+      } else {
+        q.id = Date.now();
+        savedQuotes.unshift(q);
+        persistQuotes();
+        showToast("Curtain Quote Saved!");
+      }
+    }
+
+    function cancelCurtainEdit(resetBannerOnly = false) {
+      editingCurtainIdx = null;
+      document.getElementById("curtain-edit-banner").classList.add("hidden");
+      document.getElementById("btn-save-curtain").textContent = "Save Quotation (Hisab Save Karein)";
+      if (!resetBannerOnly) {
+        document.getElementById("quote-date").value = getTodayDate();
+        document.getElementById("cust-name").value = "";
+        document.getElementById("cust-mobile").value = "";
+        document.getElementById("calc-discount").value = "";
+      }
+    }
+
+    /* ==================== SOFA ESTIMATE LOGIC ==================== */
+    function renderSofaTable() {
+      const tbody = document.getElementById("sofa-items-body");
+      tbody.innerHTML = sofaRows.map((row, idx) => {
+        const qty = parseFloat(row.qty) || 0;
+        const rate = parseFloat(row.rate) || 0;
+        const total = Math.round(qty * rate);
+        const isCatalogItem = CATALOG_LINKED_ITEMS.includes(row.name);
+        const catOptions = catalogs.map((c, ci) =>
+          `<option value="${ci}" ${String(row.catalogIndex) === String(ci) ? "selected" : ""}>${c.name} (₹${c.rate}/m)</option>`
+        ).join("");
+        const catalogSelect = isCatalogItem
+          ? `<select class="sofa-cat-select" onchange="selectSofaCatalog(${idx}, this.value)">
+               <option value="">-- Select Catalog --</option>
+               ${catOptions}
+             </select>`
+          : "";
+        return `
+          <tr>
+            <td class="sofa-item-name">
+              ${row.name}
+              ${catalogSelect}
+            </td>
+            <td><input type="number" step="0.5" min="0" placeholder="0" value="${row.qty}" oninput="updateSofaRow(${idx}, 'qty', this.value)" /></td>
+            <td><input type="number" id="sofa-rate-${idx}" step="1" min="0" placeholder="₹" value="${row.rate}" oninput="updateSofaRow(${idx}, 'rate', this.value)" /></td>
+            <td class="sofa-row-total" id="sofa-total-${idx}">₹${total.toLocaleString("en-IN")}</td>
+          </tr>
+        `;
+      }).join("");
+      calculateSofaTotals();
+    }
+
+    function selectSofaCatalog(idx, catIdx) {
+      sofaRows[idx].catalogIndex = catIdx;
+      if (catIdx !== "" && catalogs[catIdx]) {
+        const chosenRate = catalogs[catIdx].rate;
+        sofaRows[idx].rate = chosenRate;
+        const rateInput = document.getElementById(`sofa-rate-${idx}`);
+        if (rateInput) rateInput.value = chosenRate;
+      }
+      const qty = parseFloat(sofaRows[idx].qty) || 0;
+      const rate = parseFloat(sofaRows[idx].rate) || 0;
+      const rowTotal = Math.round(qty * rate);
+      const cell = document.getElementById(`sofa-total-${idx}`);
+      if (cell) cell.textContent = "₹" + rowTotal.toLocaleString("en-IN");
+      calculateSofaTotals();
+    }
+
+    function updateSofaRow(idx, field, val) {
+      sofaRows[idx][field] = val;
+      const qty = parseFloat(sofaRows[idx].qty) || 0;
+      const rate = parseFloat(sofaRows[idx].rate) || 0;
+      const rowTotal = Math.round(qty * rate);
+      const cell = document.getElementById(`sofa-total-${idx}`);
+      if (cell) cell.textContent = "₹" + rowTotal.toLocaleString("en-IN");
+      calculateSofaTotals();
+    }
+
+    function addCustomSofaItem() {
+      const name = prompt("Enter item name:");
+      if (name && name.trim()) {
+        sofaRows.push({ name: name.trim(), qty: "", rate: "", catalogIndex: "" });
+        renderSofaTable();
+      }
+    }
+
+    function clearSofaForm() {
+      if (confirm("Clear all Sofa quantities & rates?")) {
+        editingSofaIdx = null;
+        document.getElementById("sofa-edit-banner").classList.add("hidden");
+        document.getElementById("btn-save-sofa").textContent = "Save Sofa Estimate";
+        sofaRows = DEFAULT_SOFA_ITEMS.map(name => ({ name, qty: "", rate: "", catalogIndex: "" }));
+        document.getElementById("sofa-name").value = "";
+        document.getElementById("sofa-mobile").value = "";
+        document.getElementById("sofa-discount").value = "";
+        renderSofaTable();
+      }
+    }
+
+    function cancelSofaEdit() {
+      editingSofaIdx = null;
+      document.getElementById("sofa-edit-banner").classList.add("hidden");
+      document.getElementById("btn-save-sofa").textContent = "Save Sofa Estimate";
+      sofaRows = DEFAULT_SOFA_ITEMS.map(name => ({ name, qty: "", rate: "", catalogIndex: "" }));
+      document.getElementById("sofa-date").value = getTodayDate();
+      document.getElementById("sofa-name").value = "";
+      document.getElementById("sofa-mobile").value = "";
+      document.getElementById("sofa-discount").value = "";
+      renderSofaTable();
+    }
+
+    function getCurrentSofaEstimate() {
+      const date = document.getElementById("sofa-date").value || getTodayDate();
+      const customer = document.getElementById("sofa-name").value.trim() || "Customer";
+      const mobile = document.getElementById("sofa-mobile").value.trim();
+      const items = [];
+      let subtotal = 0;
+      sofaRows.forEach(r => {
+        const qty = parseFloat(r.qty) || 0;
+        const rate = parseFloat(r.rate) || 0;
+        const total = Math.round(qty * rate);
+        if (qty > 0 || total > 0) {
+          const catName = (r.catalogIndex !== "" && catalogs[r.catalogIndex]) ? catalogs[r.catalogIndex].name : "";
+          const displayName = catName ? `${r.name} (${catName})` : r.name;
+          items.push({ name: displayName, baseName: r.name, catalogName: catName, qty, rate, total });
+          subtotal += total;
+        }
+      });
+      const discount = Math.max(0, parseFloat(document.getElementById("sofa-discount").value) || 0);
+      const grandTotal = Math.max(0, Math.round(subtotal - discount));
+      return { type: "sofa", date, customer, mobile, items, subtotal: Math.round(subtotal), discount: Math.round(discount), grandTotal };
+    }
+
+    function calculateSofaTotals() {
+      const est = getCurrentSofaEstimate();
+      document.getElementById("sofa-item-count").textContent = est.items.length;
+      document.getElementById("sofa-subtotal").textContent = est.subtotal.toLocaleString("en-IN");
+      document.getElementById("sofa-row-discount").classList.toggle("hidden", est.discount <= 0);
+      document.getElementById("sofa-discount-val").textContent = est.discount.toLocaleString("en-IN");
+      document.getElementById("sofa-grand-total").textContent = est.grandTotal.toLocaleString("en-IN");
+    }
+
+    function saveSofaEstimate() {
+      const est = getCurrentSofaEstimate();
+      if (!document.getElementById("sofa-name").value.trim()) {
+        alert("Please enter Customer Name before saving.");
+        document.getElementById("sofa-name").focus();
+        return;
+      }
+      if (!est.items.length) {
+        alert("Please enter quantity & rate for at least one item.");
+        return;
+      }
+      if (editingSofaIdx !== null && savedQuotes[editingSofaIdx]) {
+        est.id = savedQuotes[editingSofaIdx].id || Date.now();
+        savedQuotes[editingSofaIdx] = est;
+        persistQuotes();
+        cancelSofaEdit();
+        showToast("Sofa Estimate Updated!");
+      } else {
+        est.id = Date.now();
+        savedQuotes.unshift(est);
+        persistQuotes();
+        showToast("Sofa Estimate Saved!");
+      }
+    }
+
+    function shareSofaWhatsApp() {
+      const est = getCurrentSofaEstimate();
+      openWhatsAppWithQuote(est);
+    }
+
+    /* ==================== EDIT SAVED QUOTE ==================== */
+    function editQuote(i) {
+      const item = savedQuotes[i];
+      if (!item) return;
+
+      if (item.type === "sofa") {
+        editingSofaIdx = i;
+        document.getElementById("sofa-edit-banner").classList.remove("hidden");
+        document.getElementById("btn-save-sofa").textContent = "Update Sofa Estimate";
+        document.getElementById("sofa-date").value = item.date || getTodayDate();
+        document.getElementById("sofa-name").value = item.customer || "";
+        document.getElementById("sofa-mobile").value = item.mobile || "";
+        document.getElementById("sofa-discount").value = item.discount > 0 ? item.discount : "";
+
+        sofaRows = DEFAULT_SOFA_ITEMS.map(name => ({ name, qty: "", rate: "", catalogIndex: "" }));
+        (item.items || []).forEach(savedIt => {
+          let baseName = savedIt.baseName || savedIt.name;
+          let catName = savedIt.catalogName || "";
+          if (!savedIt.baseName) {
+            const match = savedIt.name.match(/^(Sofa Cloth|Bed Head Closed) \((.+)\)$/);
+            if (match) {
+              baseName = match[1];
+              catName = match[2];
+            }
+          }
+          const catIdx = catName ? catalogs.findIndex(c => c.name === catName) : -1;
+          const existingIdx = sofaRows.findIndex(r => r.name === baseName);
+          if (existingIdx >= 0) {
+            sofaRows[existingIdx].qty = savedIt.qty;
+            sofaRows[existingIdx].rate = savedIt.rate;
+            sofaRows[existingIdx].catalogIndex = catIdx >= 0 ? String(catIdx) : "";
+          } else {
+            sofaRows.push({ name: baseName, qty: savedIt.qty, rate: savedIt.rate, catalogIndex: "" });
+          }
+        });
+        switchTab("sofa");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        editingCurtainIdx = i;
+        document.getElementById("curtain-edit-banner").classList.remove("hidden");
+        document.getElementById("btn-save-curtain").textContent = "Update Quotation (Changes Save Karein)";
+        populateDropdown(item.catalogName);
+        document.getElementById("quote-date").value = item.date || getTodayDate();
+        document.getElementById("cust-name").value = item.customer || "";
+        document.getElementById("cust-mobile").value = item.mobile || "";
+        document.getElementById("calc-height").value = item.height;
+        document.getElementById("calc-margin").value = item.margin;
+        document.getElementById("calc-panels").value = item.panels;
+        document.getElementById("calc-rate").value = item.rate;
+        document.getElementById("chk-stitch").checked = !!item.useStitch;
+        document.getElementById("calc-stitch-rate").value = item.stitchRate || 150;
+        document.getElementById("chk-channel").checked = !!item.useChannel;
+        document.getElementById("calc-channel-ft").value = item.chFt || 6;
+        document.getElementById("calc-channel-rate").value = item.chRate || 120;
+        document.getElementById("calc-discount").value = item.discount > 0 ? item.discount : "";
+        switchTab("calc", true);
+        calculate();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    /* ==================== WHATSAPP SHARING ==================== */
+    function formatQuoteMsg(q) {
+      if (q.type === "sofa") {
+        let msg = `*Rajshree Handloom - Sofa Estimate*%0A`;
+        msg += `Date: ${q.date}%0A`;
+        msg += `Customer: ${q.customer}%0A`;
+        if (q.mobile) msg += `Mobile: ${q.mobile}%0A`;
+        msg += `------------------%0A`;
+        (q.items || []).forEach(it => {
+          msg += `${it.name}: ${it.qty} × ₹${it.rate} = ₹${it.total.toLocaleString("en-IN")}%0A`;
+        });
+        msg += `------------------%0A`;
+        if (q.discount > 0) {
+          msg += `Subtotal: ₹${Number(q.subtotal || (q.grandTotal + q.discount)).toLocaleString("en-IN")}%0A`;
+          msg += `Discount: - ₹${Number(q.discount).toLocaleString("en-IN")}%0A`;
+        }
+        msg += `*Grand Total: ₹${Number(q.grandTotal).toLocaleString("en-IN")}*`;
+        return msg;
+      }
+      let msg = `*Rajshree Handloom - Curtain Quote*%0A`;
+      msg += `Date: ${q.date}%0A`;
+      msg += `Customer: ${q.customer}%0A`;
+      if (q.mobile) msg += `Mobile: ${q.mobile}%0A`;
+      msg += `Catalog: ${q.catalogName} (₹${q.rate}/m)%0A`;
+      msg += `Size: ${q.height}" + ${q.margin}" margin × ${q.panels} panels%0A`;
+      msg += `Total Fabric: ${Number(q.totalMeters).toFixed(2)} meters%0A`;
+      msg += `Fabric Cost: ₹${Number(q.fabricCost).toLocaleString("en-IN")}%0A`;
+      if (q.useStitch) msg += `Labour / Stitching: ₹${Number(q.stitchCost).toLocaleString("en-IN")}%0A`;
+      if (q.useChannel) msg += `Channel/Rod: ₹${Number(q.channelCost).toLocaleString("en-IN")}%0A`;
+      if (q.discount > 0) msg += `Discount: - ₹${Number(q.discount).toLocaleString("en-IN")}%0A`;
+      msg += `*Grand Total: ₹${Number(q.grandTotal).toLocaleString("en-IN")}*`;
+      return msg;
+    }
+
+    function openWhatsAppWithQuote(q) {
+      const msg = formatQuoteMsg(q);
+      let phone = (q.mobile || "").replace(/[^0-9]/g, "");
+      if (phone.length === 10) phone = "91" + phone;
+      const url = phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+      window.open(url, "_blank");
+    }
+
+    function shareWhatsApp() {
+      openWhatsAppWithQuote(getCurrentCalculation());
+    }
+
+    /* ==================== SAVED QUOTES ==================== */
+    function renderQuotes() {
+      const qText = document.getElementById("search-quotes").value.toLowerCase();
+      const list = document.getElementById("quotes-list");
+      document.getElementById("quotes-count").textContent = `${savedQuotes.length} saved`;
+
+      const filtered = savedQuotes.map((item, i) => ({ ...item, i })).filter(item => {
+        const itemsText = (item.items || []).map(x => x.name).join(" ").toLowerCase();
+        return (item.customer || "").toLowerCase().includes(qText) ||
+          (item.mobile || "").toLowerCase().includes(qText) ||
+          (item.date || "").toLowerCase().includes(qText) ||
+          (item.catalogName || "").toLowerCase().includes(qText) ||
+          itemsText.includes(qText);
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = `<p style="color:var(--muted); text-align:center; margin:12px 0;">No saved quotations yet.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => {
+        const isSofa = item.type === "sofa";
+        const badge = isSofa ? `<span class="badge badge-sofa">SOFA</span>` : `<span class="badge badge-curtain">CURTAIN</span>`;
+        const discHtml = item.discount > 0 ? ` • <span style="color:var(--danger);">Discount -₹${Number(item.discount).toLocaleString("en-IN")}</span>` : "";
+        const details = isSofa
+          ? `📅 ${item.date} • ${(item.items || []).length} items<br/>${(item.items || []).map(it => `${it.name} (${it.qty}×₹${it.rate})`).join(", ")}${discHtml}`
+          : `📅 ${item.date} • <strong>${item.catalogName}</strong><br/>${item.height}"+${item.margin}" × ${item.panels} parde = <strong>${Number(item.totalMeters).toFixed(2)} m</strong><br/>Fabric ₹${Number(item.fabricCost).toLocaleString("en-IN")}${item.useStitch ? ` • Labour ₹${Number(item.stitchCost).toLocaleString("en-IN")}` : ""}${item.useChannel ? ` • Channel ₹${Number(item.channelCost).toLocaleString("en-IN")}` : ""}${discHtml}`;
+        return `
+          <div class="quote-item">
+            <div style="flex:1;">
+              <div class="catalog-title">${item.customer}${badge}${item.mobile ? `<div style="font-weight:400; font-size:12px; color:var(--muted);">📞 ${item.mobile}</div>` : ""}</div>
+              <div class="catalog-meta">${details}</div>
+              <div class="quote-price" style="margin-top:4px;">Total: ₹${Number(item.grandTotal).toLocaleString("en-IN")}</div>
+            </div>
+            <div class="btn-group" style="flex-direction:column; align-items:stretch;">
+              <button class="btn btn-outline btn-sm" onclick="editQuote(${item.i})">Edit</button>
+              <button class="btn btn-wa btn-sm" onclick="openWhatsAppWithQuote(savedQuotes[${item.i}])">WhatsApp</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteQuote(${item.i})">Del</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function deleteQuote(i) {
+      if (confirm(`Delete quote for ${savedQuotes[i].customer}?`)) {
+        if (editingCurtainIdx === i) cancelCurtainEdit();
+        if (editingSofaIdx === i) cancelSofaEdit();
+        savedQuotes.splice(i, 1);
+        persistQuotes();
+        renderQuotes();
+      }
+    }
+
+    /* ==================== CATALOG & BACKUP ==================== */
+    function renderCatalog() {
+      const q = document.getElementById("search-catalog").value.toLowerCase();
+      const list = document.getElementById("catalog-list");
+      const filtered = catalogs.map((c, i) => ({ ...c, i })).filter(c => c.name.toLowerCase().includes(q));
+      if (!filtered.length) {
+        list.innerHTML = `<p style="color:var(--muted); text-align:center; margin:10px 0;">No catalogs found.</p>`;
+        return;
+      }
+      list.innerHTML = filtered.map(c => `
+        <div class="catalog-item">
+          <div>
+            <div class="catalog-title">${c.name}</div>
+            <div class="catalog-meta">₹${c.rate}/m • Margin ${c.margin}" • Labour ₹${c.stitch || 150}/panel</div>
+            ${c.notes ? `<div class="catalog-meta">${c.notes}</div>` : ""}
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-outline btn-sm" onclick="editCatalog(${c.i})">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteCatalog(${c.i})">Del</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openForm() {
+      document.getElementById("edit-index").value = "-1";
+      document.getElementById("form-title").textContent = "Add Catalog";
+      document.getElementById("f-name").value = "";
+      document.getElementById("f-rate").value = "";
+      document.getElementById("f-margin").value = "10";
+      document.getElementById("f-stitch").value = "150";
+      document.getElementById("f-notes").value = "";
+      document.getElementById("catalog-form").classList.remove("hidden");
+    }
+
+    function closeForm() {
+      document.getElementById("catalog-form").classList.add("hidden");
+    }
+
+    function editCatalog(i) {
+      const c = catalogs[i];
+      document.getElementById("edit-index").value = i;
+      document.getElementById("form-title").textContent = "Edit Catalog";
+      document.getElementById("f-name").value = c.name;
+      document.getElementById("f-rate").value = c.rate;
+      document.getElementById("f-margin").value = c.margin;
+      document.getElementById("f-stitch").value = c.stitch || 150;
+      document.getElementById("f-notes").value = c.notes || "";
+      document.getElementById("catalog-form").classList.remove("hidden");
+    }
+
+    function saveCatalog() {
+      const name = document.getElementById("f-name").value.trim();
+      const rate = parseFloat(document.getElementById("f-rate").value) || 0;
+      const margin = parseFloat(document.getElementById("f-margin").value) || 0;
+      const stitch = parseFloat(document.getElementById("f-stitch").value) || 0;
+      const notes = document.getElementById("f-notes").value.trim();
+      if (!name) return alert("Please enter catalog name.");
+      const idx = parseInt(document.getElementById("edit-index").value, 10);
+      const item = { name, rate, margin, stitch, notes };
+      if (idx >= 0) catalogs[idx] = item;
+      else catalogs.push(item);
+      persist();
+      closeForm();
+      renderCatalog();
+    }
+
+    function deleteCatalog(i) {
+      if (confirm("Delete " + catalogs[i].name + "?")) {
+        catalogs.splice(i, 1);
+        persist();
+        renderCatalog();
+      }
+    }
+
+    function downloadFile(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJSON() {
+      downloadFile(JSON.stringify({
+        catalogs,
+        savedQuotes,
+        defaultChannelRate: localStorage.getItem("rh_channel_rate") || 120
+      }, null, 2), "rajshree-handloom-backup.json", "application/json");
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.catalogs)) { catalogs = data.catalogs; persist(); }
+          if (Array.isArray(data.savedQuotes)) { savedQuotes = data.savedQuotes; persistQuotes(); }
+          if (data.defaultChannelRate) localStorage.setItem("rh_channel_rate", data.defaultChannelRate);
+          renderCatalog();
+          alert("Backup restored!");
+        } catch { alert("Invalid JSON file."); }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCSV() {
+      const rows = [["Catalog Name", "Rate (Per Meter)", "Default Margin (Inches)", "Default Labour (Per Panel)", "Notes"]];
+      catalogs.forEach(c => rows.push([c.name, c.rate, c.margin, c.stitch || 150, (c.notes || "").replace(/,/g, " ")]));
+      downloadFile(rows.map(r => r.join(",")).join("\n"), "rajshree-handloom-catalogs.csv", "text/csv");
+    }
+
+    function exportQuotesCSV() {
+      const rows = [["Type", "Date", "Customer Name", "Mobile", "Details", "Discount (INR)", "Grand Total (INR)"]];
+      savedQuotes.forEach(q => {
+        const det = q.type === "sofa"
+          ? (q.items || []).map(it => `${it.name}(${it.qty}x${it.rate})`).join("; ")
+          : `${q.catalogName} ${q.height}+${q.margin}x${q.panels} (${q.totalMeters}m)`;
+        rows.push([q.type || "curtain", q.date, (q.customer || "").replace(/,/g, " "), q.mobile || "", det.replace(/,/g, " "), q.discount || 0, q.grandTotal]);
+      });
+      downloadFile(rows.map(r => r.join(",")).join("\n"), "rajshree-handloom-quotations.csv", "text/csv");
+    }
+
+    document.getElementById("quote-date").value = getTodayDate();
+    document.getElementById("sofa-date").value = getTodayDate();
+    document.getElementById("calc-channel-rate").value = defaultChannelRate;
+    document.getElementById("calc-catalog").addEventListener("change", applySelectedCatalog);
+    ["quote-date", "cust-name", "cust-mobile", "calc-height", "calc-margin", "calc-panels", "calc-rate", "calc-stitch-rate", "calc-channel-ft", "calc-channel-rate", "chk-stitch", "chk-channel", "calc-discount"]
+      .forEach(id => document.getElementById(id).addEventListener("input", calculate));
+
+    populateDropdown();
+    renderSofaTable();
+  </script>
+
+  <!-- PWA Install Prompt & Offline Service Worker -->
+  <div id="pwa-install-bar" style="display:none;position:fixed;bottom:74px;left:12px;right:12px;max-width:516px;margin:0 auto;background:#0f766e;color:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.22);z-index:9999;align-items:center;justify-content:space-between;gap:10px;font-family:system-ui,-apple-system,sans-serif;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <img src="./icon-192.png" alt="App Icon" style="width:36px;height:36px;border-radius:8px;flex-shrink:0;" />
+      <div style="font-size:13px;line-height:1.25;">
+        <div style="font-weight:700;">Install Aadinath App</div>
+        <div style="opacity:0.9;font-size:11px;">Home screen par app jaisa chalayein</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;flex-shrink:0;">
+      <button id="pwa-install-btn" style="background:#fff;color:#0f766e;border:none;border-radius:8px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;">Install</button>
+      <button id="pwa-dismiss-btn" style="background:rgba(255,255,255,0.2);color:#fff;border:none;border-radius:8px;padding:7px 9px;font-size:13px;cursor:pointer;" aria-label="Close">✕</button>
+    </div>
+  </div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    let deferredPrompt = null;
+    const installBar = document.getElementById('pwa-install-bar');
+    const installBtn = document.getElementById('pwa-install-btn');
+    const dismissBtn = document.getElementById('pwa-dismiss-btn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBar) installBar.style.display = 'flex';
+    });
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (installBar) installBar.style.display = 'none';
+      });
+    }
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', () => {
+        if (installBar) installBar.style.display = 'none';
+      });
+    }
+    window.addEventListener('appinstalled', () => {
+      if (installBar) installBar.style.display = 'none';
+      deferredPrompt = null;
+    });
+  </script>
+</body>
+</html>
